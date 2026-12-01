@@ -66,6 +66,11 @@ nav .logo:hover { color: #16a34a; text-shadow: 0 0 10px rgba(34, 197, 94, 0.5); 
 .nav-icon:hover { background:rgba(255,255,255,.12); border-color:rgba(203,213,225,.5); color:#fff; transform:none; box-shadow:none; }
 .nav-icon svg { width:20px; height:20px; display:block; }
 .nav-icon:focus-visible { outline:2px solid #22c55e; outline-offset:3px; }
+.sites-wrap { position:relative; display:flex; }
+.sites-menu { position:absolute; right:0; top:calc(100% + 6px); width:136px; padding:6px; background:#fff; border:1px solid #e4e4e7; border-radius:12px; box-shadow:0 4px 14px rgba(32,33,36,.12); z-index:120; font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+.sites-menu[hidden] { display:none; }
+.sites-menu a { display:flex; align-items:center; min-height:38px; padding:0 10px; border-radius:8px; color:#27272a; font-size:13px; line-height:1.4; text-decoration:none; white-space:nowrap; }
+.sites-menu a:hover, .sites-menu a:focus-visible { background:#f4f4f5; outline:none; }
 .share-toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:1000; padding:10px 16px; border-radius:9px; background:#e2e8f0; color:#0f172a; font-size:14px; font-weight:500; box-shadow:0 6px 22px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .2s ease; }
 .share-toast.visible { opacity:1; }
 .hero { text-align:center; padding:60px 20px; animation: fadeIn 0.6s ease-in; }
@@ -148,14 +153,24 @@ button:active { transform: translateY(0); }
     <span>OneGoBuy.com</span>
   </div>
   <div class="nav-links" aria-label="快捷操作">
-    <a class="nav-icon" href="https://go.openaa.com/" target="_self" rel="noopener noreferrer" aria-label="返回 OpenAA 导航" title="返回 OpenAA 导航">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3.5" y="3.5" width="6" height="6" rx="1.2"></rect>
-        <rect x="14.5" y="3.5" width="6" height="6" rx="1.2"></rect>
-        <rect x="3.5" y="14.5" width="6" height="6" rx="1.2"></rect>
-        <rect x="14.5" y="14.5" width="6" height="6" rx="1.2"></rect>
-      </svg>
-    </a>
+    <div class="sites-wrap">
+      <button class="nav-icon" type="button" data-sites-btn aria-label="OpenAA 家族站点" title="OpenAA 家族站点" aria-expanded="false" aria-controls="sitesMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="6" height="6" rx="1.2"></rect>
+          <rect x="14.5" y="3.5" width="6" height="6" rx="1.2"></rect>
+          <rect x="3.5" y="14.5" width="6" height="6" rx="1.2"></rect>
+          <rect x="14.5" y="14.5" width="6" height="6" rx="1.2"></rect>
+        </svg>
+      </button>
+      <div class="sites-menu" id="sitesMenu" role="navigation" aria-label="OpenAA 家族站点" hidden>
+        <a href="https://openaa.com/" target="_blank" rel="noopener">OpenAA</a>
+        <a href="https://go.openaa.com/" target="_blank" rel="noopener">Go导航</a>
+        <a href="https://en.openaa.com/" target="_blank" rel="noopener">EN英语</a>
+        <a href="https://dmv.openaa.com/" target="_blank" rel="noopener">DMV题库</a>
+        <a href="https://tools.openaa.com/" target="_blank" rel="noopener">Tools工具</a>
+        <a href="https://number.openaa.com/" target="_blank" rel="noopener">Number手机靓号</a>
+      </div>
+    </div>
     <button class="nav-icon" type="button" onclick="shareCurrentPage()" aria-label="分享当前网页" title="分享当前网页">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="18" cy="5" r="2.5"></circle>
@@ -381,6 +396,33 @@ function recommend(){
     result.innerHTML = "👉 推荐 / Recommended：<a href='https://www.amazon.com' target='_blank' rel='noopener noreferrer'>Amazon</a> / <a href='https://www.taobao.com' target='_blank' rel='noopener noreferrer'>淘宝</a> / <a href='https://www.jd.com' target='_blank' rel='noopener noreferrer'>京东</a>";
   }
 }
+</script>
+
+<script>
+  /* OpenAA 家族站点下拉菜单 */
+  var sitesBtn = document.querySelector("[data-sites-btn]");
+  var sitesMenu = document.getElementById("sitesMenu");
+  if (sitesBtn && sitesMenu) {
+    var closeSites = function () {
+      sitesMenu.hidden = true;
+      sitesBtn.setAttribute("aria-expanded", "false");
+    };
+    sitesBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = sitesMenu.hidden;
+      sitesMenu.hidden = !open;
+      sitesBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (!sitesMenu.hidden && !sitesMenu.contains(e.target)) closeSites();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeSites();
+    });
+    sitesMenu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeSites();
+    });
+  }
 </script>
 
 </body>
